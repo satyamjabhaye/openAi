@@ -1,0 +1,307 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1q-AQkOi4baE3CTS37CXqwN2FRlSQKtG-5LHs_sLSRTI",
+          "mode": "list",
+          "cachedResultName": "Social Media Workflow ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q-AQkOi4baE3CTS37CXqwN2FRlSQKtG-5LHs_sLSRTI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q-AQkOi4baE3CTS37CXqwN2FRlSQKtG-5LHs_sLSRTI/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        -32
+      ],
+      "id": "358fc86e-1e8d-428b-84c7-49020a1bad3a",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "uBkCIo3kqg5Xr866",
+          "name": "Google Sheets Trigger account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "= Assume the role of an industry expert and draft a LinkedIn post discussing key points from a news article relevant to artificial intelligence. The post should provide insightful analysis, connect with current industry trends, and encourage professional engagement or discussions. Highlight any notable implications for the industry. LinkedIn supports detailed posts, so ensure it is informative and structured. Add a professional call to action. Directly start with the post content, do not add any primer like \"here is your content for LinkedIn post\". Here's a summary of the \nArticle: {{ $json.ArticleLinks }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        -112,
+        -32
+      ],
+      "id": "e985872a-b067-47f2-9c5e-dbc810b1a9a7",
+      "name": "Summarise Articles"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -112,
+        144
+      ],
+      "id": "744ebdb1-59b0-4686-bb42-6fe38423a178",
+      "name": "OpenAI Model - Article Summarizer",
+      "credentials": {
+        "openAiApi": {
+          "id": "ECVCruUz6tBSZPGL",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "= Assume the role of an industry expert and draft a LinkedIn post discussing key points from a news article relevant to artificial intelligence. The post should provide insightful analysis, connect with current industry trends, and encourage professional engagement or discussions. Highlight any notable implications for the industry. LinkedIn supports detailed posts, so ensure it is informative and structured. Add a professional call to action. Directly start with the post content, do not add any primer like \"here is your content for LinkedIn post\". Here's a summary of the article: {{ $json.text}}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        256,
+        -240
+      ],
+      "id": "23471e9b-7449-40c7-b94f-eefcec171d8b",
+      "name": "LinkedIn LLM Chain Node"
+    },
+    {
+      "parameters": {
+        "person": "e5kP-7lL2t",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        560,
+        -240
+      ],
+      "id": "6ce9ef3e-6886-4f06-897b-d6a611d1ce51",
+      "name": "Post to LinkedIn",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "wwnXobgEPxJa3SOU",
+          "name": "LinkedIn account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        256,
+        272
+      ],
+      "id": "3d0c12e2-9ab5-4fce-b8a0-ed646283367d",
+      "name": "OpenAI Model - Article Summarizer2",
+      "credentials": {
+        "openAiApi": {
+          "id": "ECVCruUz6tBSZPGL",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        256,
+        -64
+      ],
+      "id": "24a13fa5-c567-4dd9-96bb-4fbd55dd7801",
+      "name": "OpenAI Model - Article Summarizer1",
+      "credentials": {
+        "openAiApi": {
+          "id": "ECVCruUz6tBSZPGL",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Draft an X post as an AI industry expert analyzing a key news article. The post should:\n    Deliver sharp insights on the article's main points.\n    Connect to current AI trends.\n    Spark discussion with a thought-provoking question.\n    Keep it punchy and engaging.\n    End with a clear CTA.\n    Length should be within 30 words. Focus on what matters most to the AI community. Make every word count.\n    Article summary: {{ $json.text }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        256,
+        96
+      ],
+      "id": "e645aca9-f64f-4896-959e-af1144980a56",
+      "name": "OpenAI Model - X Summarize"
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.twitter",
+      "typeVersion": 2,
+      "position": [
+        608,
+        96
+      ],
+      "id": "94242c6d-9d06-4a4d-9928-be2ea9c5e0ed",
+      "name": "Post to X(Twitter)",
+      "credentials": {
+        "twitterOAuth2Api": {
+          "id": "3Lj29A1i5SHbRFhu",
+          "name": "X account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Summarise Articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Model - Article Summarizer": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Summarise Articles",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarise Articles": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn LLM Chain Node",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OpenAI Model - X Summarize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn LLM Chain Node": {
+      "main": [
+        [
+          {
+            "node": "Post to LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to LinkedIn": {
+      "main": [
+        []
+      ]
+    },
+    "OpenAI Model - Article Summarizer2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "OpenAI Model - X Summarize",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Model - Article Summarizer1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "LinkedIn LLM Chain Node",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Model - X Summarize": {
+      "main": [
+        [
+          {
+            "node": "Post to X(Twitter)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ce7fa35c-247d-46a6-89de-46837ee21bd6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "90aaeb4e3117813075d18d3fb97d394e31964a2982df431732aca1b02e3b4b77"
+  },
+  "id": "7JwBEceUeloEsRJQ",
+  "tags": []
+}
